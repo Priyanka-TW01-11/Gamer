@@ -1,0 +1,197 @@
+import React, { useState, useEffect } from 'react';
+import { ChevronDown } from 'lucide-react';
+
+export default function GamerPortfolio() {
+  const [scrollPosition, setScrollPosition] = useState(0);
+  const [activeCard, setActiveCard] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollPosition(window.scrollY);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Portfolio artwork data
+  const artworks = [
+    {
+      id: 1,
+      title: 'ASCENSION',
+      description: 'watching your glow-up in real time. purple skies hit different.',
+      imageUrl: 'https://images.unsplash.com/photo-1579546929662-711aa33e6b4f?w=1200&h=800&fit=crop',
+      year: '2024',
+    },
+    {
+      id: 2,
+      title: 'LOST IN THE VOID',
+      description: 'that feeling when you escape into another world and never come back',
+      imageUrl: 'https://images.unsplash.com/photo-1538481143235-66d80fc1b39e?w=1200&h=800&fit=crop',
+      year: '2024',
+    },
+    {
+      id: 3,
+      title: 'NEON TAKEOVER',
+      description: 'when the digital side of you becomes more real than real life. fr fr.',
+      imageUrl: 'https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=1200&h=800&fit=crop',
+      year: '2024',
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-black text-white overflow-hidden">
+      {/* Animated background elements */}
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-purple-600 rounded-full mix-blend-screen filter blur-3xl opacity-10 animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-72 h-72 bg-cyan-600 rounded-full mix-blend-screen filter blur-3xl opacity-10 animate-pulse" style={{ animationDelay: '1s' }}></div>
+      </div>
+
+      {/* Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md border-b border-purple-500/20">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+            <h1 className="text-xl font-bold tracking-wider">VOID VIBES</h1>
+          </div>
+          <nav className="flex gap-8 text-sm hidden md:flex">
+            <a href="#portfolio" className="hover:text-purple-400 transition">GALLERY</a>
+            <a href="#about" className="hover:text-purple-400 transition">ABOUT</a>
+            <a href="#contact" className="hover:text-purple-400 transition">CONTACT</a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <div 
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage: 'url(https://images.unsplash.com/photo-1579546929662-711aa33e6b4f?w=1600&h=900&fit=crop)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            transform: `translateY(${scrollPosition * 0.5}px)`,
+          }}
+        ></div>
+        
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black"></div>
+        
+        <div className="relative z-10 text-center max-w-3xl mx-auto px-6">
+          <div className="space-y-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 backdrop-blur-sm">
+              <div className="w-2 h-2 bg-purple-400 rounded-full animate-pulse"></div>
+              <span className="text-sm text-purple-300 font-medium">Void Architect</span>
+            </div>
+            
+            <h1 className="text-6xl md:text-7xl font-black tracking-tighter leading-tight">
+              <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
+                Digital Fever Dreams
+              </span>
+              <br />
+              <span className="text-white">No Cap Edition</span>
+            </h1>
+            
+            <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
+              unhinged digital art that hits different. gaming aesthetics, cyber everything, and vibes that just slap. step inside.
+            </p>
+            
+            <div className="flex gap-4 justify-center pt-4">
+              <button className="px-8 py-3 bg-purple-600 hover:bg-purple-500 rounded-lg font-bold transition transform hover:scale-105">
+                Explore Gallery
+              </button>
+              <button className="px-8 py-3 border border-purple-400 text-purple-300 hover:bg-purple-500/10 rounded-lg font-bold transition">
+                Get in Touch
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+          <ChevronDown className="w-6 h-6 text-purple-400" />
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section id="portfolio" className="relative z-20 py-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <h2 className="text-5xl md:text-6xl font-black mb-4 tracking-tight">
+              <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                Portfolio
+              </span>
+            </h2>
+            <p className="text-gray-400 text-lg">Scroll through my latest digital creations</p>
+          </div>
+
+          <div className="space-y-24">
+            {artworks.map((art, index) => (
+              <div
+                key={art.id}
+                className="group relative overflow-hidden rounded-2xl"
+                onMouseEnter={() => setActiveCard(index)}
+              >
+                {/* Glowing border effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-600 opacity-0 group-hover:opacity-100 transition duration-300 blur"></div>
+                
+                <div className="relative bg-black rounded-2xl overflow-hidden border border-purple-500/20 group-hover:border-purple-500/60 transition">
+                  {/* Image container with overlay */}
+                  <div className="relative h-96 md:h-[500px] overflow-hidden">
+                    <img 
+                      src={art.imageUrl} 
+                      alt={art.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 group-hover:opacity-40 transition"></div>
+                  </div>
+
+                  {/* Content overlay */}
+                  <div className="absolute inset-0 flex flex-col justify-end p-8 group-hover:translate-y-0 translate-y-8 transition duration-300">
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <h3 className="text-4xl font-black group-hover:text-purple-300 transition">{art.title}</h3>
+                        <span className="text-sm text-gray-400 ml-auto">{art.year}</span>
+                      </div>
+                      <p className="text-gray-300 text-lg group-hover:text-gray-100 transition">{art.description}</p>
+                      <button className="mt-4 px-6 py-2 w-fit bg-purple-600/80 hover:bg-purple-500 rounded-lg font-bold transition transform hover:scale-105">
+                        View Details
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="relative z-20 py-24 border-t border-purple-500/20">
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <h2 className="text-4xl font-black mb-8 tracking-tight">
+            <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+              What Is This
+            </span>
+          </h2>
+          <p className="text-gray-300 text-lg leading-relaxed mb-6">
+            pure unfiltered digital art straight from the void. cyber castles, neon everything, and worlds where the game is more real than reality. every piece is a different fever dream—made for people who live online and don't apologize for it.
+          </p>
+          <p className="text-gray-400 text-base">
+            art by people, for people who get it. gaming culture at its finest. 💜✨
+          </p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="relative z-20 border-t border-purple-500/20 py-12">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8 text-gray-400 text-sm">
+          <div>© 2024 VOID VIBES. all rights reserved.</div>
+          <div className="flex gap-6">
+            <a href="#" className="hover:text-purple-400 transition">Twitter</a>
+            <a href="#" className="hover:text-purple-400 transition">Instagram</a>
+            <a href="#" className="hover:text-purple-400 transition">Discord</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
